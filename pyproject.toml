@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools >= 61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "escape"
+authors=[
+    {name="Kevin M. Dalton", email="kmdalton@slac.stanford.edu"}
+]
+description = "Simple tool to visualize energy landscapes for talks and education."
+readme = "README.md"
+dynamic = ["version"]
+requires-python = ">= 3.9,<3.13"
+dependencies = [
+    "numpy",
+    "scipy",
+    "matplotlib",
+]
+
+license={text = "MIT"}
+
+[project.urls]
+Repository = "https://github.com/kmdalton/escape"
+Issues = "https://github.com/kmdalton/escape/issues"
+
+[project.scripts]
+"escape.generate" = "escape.command_line.generate:main"
+"escape.spin" = "escape.command_line.spin:main"
+
+[tool.setuptools.dynamic]
+version = {file = "escape/VERSION"}
